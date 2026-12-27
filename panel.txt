@@ -2,7 +2,7 @@
 # One line per MT5 account:  number=ON  or  number=OFF
 # ALL=OFF stops the panel for everyone
 ALL=ON
-240438=ON
+240438=OFF
 30037814=ON
 488098246=ON
 260835006=ON
