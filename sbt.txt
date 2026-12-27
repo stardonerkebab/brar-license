@@ -1,0 +1,4 @@
+# BRAR SBT Models (MT5) access list
+# One line per MT5 account:  number=ON  or  number=OFF
+# ALL=OFF stops Brar SBT Models for everyone
+ALL=ON
