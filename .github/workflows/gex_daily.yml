@@ -1,0 +1,36 @@
+name: Gold GEX Daily
+
+on:
+  schedule:
+    # 15:40 UTC = 16:40 Madrid winter (after US open, options data fresh)
+    - cron: "40 15 * * 1-5"
+    # 20:55 UTC = 21:55 Madrid winter (late session update)
+    - cron: "55 20 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  gex:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install deps
+        run: pip install yfinance numpy pandas
+      - name: Compute GEX levels
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          GEX_CSV: gex.csv
+        run: python gex/gex_levels.py
+      - name: Commit CSV
+        run: |
+          git config user.name "gex-bot"
+          git config user.email "actions@github.com"
+          git add gex.csv
+          git diff --cached --quiet || git commit -m "GEX levels $(date -u '+%Y-%m-%d %H:%M UTC')"
+          git push
